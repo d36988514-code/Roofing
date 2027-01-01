@@ -1,0 +1,6 @@
+{
+  "name": "Crestline Roofing",
+  "description": "Residential and commercial roofing specialists delivering storm response, structural repairs, architectural replacements, and flat membrane systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: #0D0D0D;
+  --color-elevated: #262626;
+  --color-accent: #2BD47D;
+  --color-accent-light: #34F491;
+  --color-accent-deep: #115532;
+  --color-accent-abyss: #082B19;
+  --color-canvas: #FAFAFA;
+  --color-section: #EDEDED;
+  --color-body-dark: #D9D9D9;
+  --color-muted-light: #4D4D4D;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: #FAFAFA;
+    color: #0D0D0D;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2BD47D;
+    outline-offset: 3px;
+  }
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Stagger helpers */
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+.reveal-delay-4 { transition-delay: 320ms; }
+
+/* Infinite Marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 40s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-logos {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-track-left,
+.marquee-container:hover .marquee-track-right,
+.marquee-container:hover .marquee-track-logos {
+  animation-play-state: paused;
+}
+
+/* Accordion smooth height transition via CSS grid */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Subtle diagonal stripe gradient for the 98% Why Us tile */
+.striped-green-glow {
+  background-image:
+    repeating-linear-gradient(
+      -52deg,
+      rgba(43, 212, 125, 0.22) 0px,
+      rgba(43, 212, 125, 0.22) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    radial-gradient(ellipse at 92% 55%, rgba(43, 212, 125, 0.32) 0%, rgba(17, 85, 50, 0.14) 40%, rgba(13, 13, 13, 0) 72%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 0.3) 55%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 0.3) 55%, transparent 92%);
+}
+
+/* Accessible reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .marquee-track-left,
+  .marquee-track-right,
+  .marquee-track-logos {
+    animation: none !important;
+  }
+
+  .accordion-panel {
+    transition: none !important;
+  }
+}
